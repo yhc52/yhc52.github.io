@@ -119,7 +119,7 @@ export class SquareMatrix implements IMatrix<SquareMatrix> {
     return m + '\\end{pmatrix}';
   }
 
-  public swapColumn(a: number, b: number): SquareMatrix {
+  public swapRow(a: number, b: number): SquareMatrix {
     const newMat = this.clone();
     const ra = (a - 1) * this._order;
     const rb = (b - 1) * this._order;
@@ -130,7 +130,7 @@ export class SquareMatrix implements IMatrix<SquareMatrix> {
     return newMat;
   }
 
-  public swapRow(a: number, b: number): SquareMatrix {
+  public swapColumn(a: number, b: number): SquareMatrix {
     const newMat = this.clone();
     for (let i = 0; i < this._order; i++) {
       const ca = i * this._order + a - 1;
@@ -141,7 +141,7 @@ export class SquareMatrix implements IMatrix<SquareMatrix> {
     return newMat;
   }
 
-  public columnMulK(column: number, k: Fraction): SquareMatrix {
+  public rowMulK(column: number, k: Fraction): SquareMatrix {
     const newMat = this.clone();
     for (let i = 0; i < this._order; i++) {
       newMat._data[(column - 1) * this._order + i]!.mul(k);
@@ -149,7 +149,7 @@ export class SquareMatrix implements IMatrix<SquareMatrix> {
     return newMat;
   }
 
-  public rowMulK(row: number, k: Fraction): SquareMatrix {
+  public columnMulK(row: number, k: Fraction): SquareMatrix {
     const newMat = this.clone();
     for (let i = 0; i < this._order; i++) {
       newMat._data[i * this._order + row - 1]!.mul(k);
@@ -157,7 +157,7 @@ export class SquareMatrix implements IMatrix<SquareMatrix> {
     return newMat;
   }
 
-  public columnAddKColumn(a: number, k: Fraction, b: number): SquareMatrix {
+  public rowAddKRow(a: number, k: Fraction, b: number): SquareMatrix {
     const newMat = this.clone();
     for (let i = 0; i < this._order; i++) {
       const temp = k.clone();
@@ -167,7 +167,7 @@ export class SquareMatrix implements IMatrix<SquareMatrix> {
     return newMat;
   }
 
-  public rowAddKRow(a: number, k: Fraction, b: number): SquareMatrix {
+  public columnAddKColumn(a: number, k: Fraction, b: number): SquareMatrix {
     const newMat = this.clone();
     for (let i = 0; i < this._order; i++) {
       const temp = k.clone();

@@ -101,7 +101,7 @@ export class Matrix implements IMatrix<Matrix> {
     return m + '\\end{pmatrix}';
   }
 
-  public swapColumn(a: number, b: number): Matrix {
+  public swapRow(a: number, b: number): Matrix {
     const newMat = this.clone();
     const ra = (a - 1) * this._rowCount;
     const rb = (b - 1) * this._rowCount;
@@ -112,7 +112,7 @@ export class Matrix implements IMatrix<Matrix> {
     return newMat;
   }
 
-  public swapRow(a: number, b: number): Matrix {
+  public swapColumn(a: number, b: number): Matrix {
     const newMat = this.clone();
     for (let i = 0; i < this._columnCount; i++) {
       const ca = i * this._rowCount + a - 1;
@@ -123,7 +123,7 @@ export class Matrix implements IMatrix<Matrix> {
     return newMat;
   }
 
-  public columnMulK(column: number, k: Fraction): Matrix {
+  public rowMulK(column: number, k: Fraction): Matrix {
     const newMat = this.clone();
     for (let i = 0; i < this._rowCount; i++) {
       newMat._data[(column - 1) * this._rowCount + i]!.mul(k);
@@ -131,7 +131,7 @@ export class Matrix implements IMatrix<Matrix> {
     return newMat;
   }
 
-  public rowMulK(row: number, k: Fraction): Matrix {
+  public columnMulK(row: number, k: Fraction): Matrix {
     const newMat = this.clone();
     for (let i = 0; i < this._rowCount; i++) {
       newMat._data[i * this._rowCount + row - 1]!.mul(k);
@@ -139,7 +139,7 @@ export class Matrix implements IMatrix<Matrix> {
     return newMat;
   }
 
-  public columnAddKColumn(a: number, k: Fraction, b: number): Matrix {
+  public rowAddKRow(a: number, k: Fraction, b: number): Matrix {
     const newMat = this.clone();
     for (let i = 0; i < this._rowCount; i++) {
       const temp = k.clone();
@@ -149,7 +149,7 @@ export class Matrix implements IMatrix<Matrix> {
     return newMat;
   }
 
-  public rowAddKRow(a: number, k: Fraction, b: number): Matrix {
+  public columnAddKColumn(a: number, k: Fraction, b: number): Matrix {
     const newMat = this.clone();
     for (let i = 0; i < this._columnCount; i++) {
       const temp = k.clone();

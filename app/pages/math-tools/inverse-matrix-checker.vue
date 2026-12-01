@@ -66,7 +66,7 @@ onMounted(() => {
         </UFieldGroup>
         <!-- @vue-generic {SquareMatrixWithIdentity} -->
         <AddOperationControl
-          mode="column"
+          mode="row"
           :max-column-or-row="matrix.order"
           @click="(op) => operations.pushOperation(op)"
         />

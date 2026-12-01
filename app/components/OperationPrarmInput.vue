@@ -15,7 +15,7 @@ import type { IElementaryTransformable } from '~/IElementaryTransformable';
 
 const { mode, type, maxColumnOrRow }
   = defineProps<{ mode: OperationInputMode; type: OperationType; maxColumnOrRow: number }>();
-const text = computed(() => mode == 'column' ? '行' : '列');
+const text = computed(() => mode == 'row' ? '行' : '列');
 
 const emit = defineEmits<{ close: [IOperation<T> | null] }>();
 

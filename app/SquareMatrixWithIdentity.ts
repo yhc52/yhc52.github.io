@@ -62,13 +62,6 @@ export class SquareMatrixWithIdentity implements IElementaryTransformable<Square
     return m + '\\end{array}\\right)';
   }
 
-  public swapColumn(a: number, b: number): SquareMatrixWithIdentity {
-    return new SquareMatrixWithIdentity(
-      this.squareMatrixPart.swapColumn(a, b),
-      this.identityPart.swapColumn(a, b)
-    );
-  }
-
   public swapRow(a: number, b: number): SquareMatrixWithIdentity {
     return new SquareMatrixWithIdentity(
       this.squareMatrixPart.swapRow(a, b),
@@ -76,10 +69,10 @@ export class SquareMatrixWithIdentity implements IElementaryTransformable<Square
     );
   }
 
-  public columnMulK(column: number, k: Fraction): SquareMatrixWithIdentity {
+  public swapColumn(a: number, b: number): SquareMatrixWithIdentity {
     return new SquareMatrixWithIdentity(
-      this.squareMatrixPart.columnMulK(column, k),
-      this.identityPart.columnMulK(column, k)
+      this.squareMatrixPart.swapColumn(a, b),
+      this.identityPart.swapColumn(a, b)
     );
   }
 
@@ -90,10 +83,10 @@ export class SquareMatrixWithIdentity implements IElementaryTransformable<Square
     );
   }
 
-  public columnAddKColumn(a: number, k: Fraction, b: number): SquareMatrixWithIdentity {
+  public columnMulK(column: number, k: Fraction): SquareMatrixWithIdentity {
     return new SquareMatrixWithIdentity(
-      this.squareMatrixPart.columnAddKColumn(a, k, b),
-      this.identityPart.columnAddKColumn(a, k, b)
+      this.squareMatrixPart.columnMulK(column, k),
+      this.identityPart.columnMulK(column, k)
     );
   }
 
@@ -101,6 +94,13 @@ export class SquareMatrixWithIdentity implements IElementaryTransformable<Square
     return new SquareMatrixWithIdentity(
       this.squareMatrixPart.rowAddKRow(a, k, b),
       this.identityPart.rowAddKRow(a, k, b)
+    );
+  }
+
+  public columnAddKColumn(a: number, k: Fraction, b: number): SquareMatrixWithIdentity {
+    return new SquareMatrixWithIdentity(
+      this.squareMatrixPart.columnAddKColumn(a, k, b),
+      this.identityPart.columnAddKColumn(a, k, b)
     );
   }
 }

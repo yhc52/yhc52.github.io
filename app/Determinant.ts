@@ -56,22 +56,16 @@ export class Determinant implements IElementaryTransformable<Determinant> {
     return m + '\\end{vmatrix}';
   }
 
-  public swapColumn(a: number, b: number): Determinant {
-    const newK = this.k.clone();
-    newK.neg();
-    return new Determinant(this.inner.swapColumn(a, b), newK);
-  }
-
   public swapRow(a: number, b: number): Determinant {
     const newK = this.k.clone();
     newK.neg();
     return new Determinant(this.inner.swapRow(a, b), newK);
   }
 
-  public columnMulK(column: number, k: Fraction): Determinant {
+  public swapColumn(a: number, b: number): Determinant {
     const newK = this.k.clone();
-    newK.div(k);
-    return new Determinant(this.inner.columnMulK(column, k), newK);
+    newK.neg();
+    return new Determinant(this.inner.swapColumn(a, b), newK);
   }
 
   public rowMulK(row: number, k: Fraction): Determinant {
@@ -80,11 +74,17 @@ export class Determinant implements IElementaryTransformable<Determinant> {
     return new Determinant(this.inner.rowMulK(row, k), newK);
   }
 
-  public columnAddKColumn(a: number, k: Fraction, b: number): Determinant {
-    return new Determinant(this.inner.columnAddKColumn(a, k, b), this.k);
+  public columnMulK(column: number, k: Fraction): Determinant {
+    const newK = this.k.clone();
+    newK.div(k);
+    return new Determinant(this.inner.columnMulK(column, k), newK);
   }
 
   public rowAddKRow(a: number, k: Fraction, b: number): Determinant {
     return new Determinant(this.inner.rowAddKRow(a, k, b), this.k);
+  }
+
+  public columnAddKColumn(a: number, k: Fraction, b: number): Determinant {
+    return new Determinant(this.inner.columnAddKColumn(a, k, b), this.k);
   }
 }

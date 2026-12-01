@@ -5,12 +5,12 @@ export interface IElementaryTransformable<TSelf extends IElementaryTransformable
 
   toLatex(): string;
 
-  swapColumn(a: number, b: number): TSelf;
   swapRow(a: number, b: number): TSelf;
+  swapColumn(a: number, b: number): TSelf;
 
-  columnMulK(column: number, k: Fraction): TSelf;
   rowMulK(row: number, k: Fraction): TSelf;
+  columnMulK(column: number, k: Fraction): TSelf;
 
-  columnAddKColumn(a: number, k: Fraction, b: number): TSelf;
   rowAddKRow(a: number, k: Fraction, b: number): TSelf;
+  columnAddKColumn(a: number, k: Fraction, b: number): TSelf;
 }

@@ -9,7 +9,7 @@ const click = defineEmits<{ (e: 'click', type: IOperation<T>): void }>();
 const { mode, maxColumnOrRow }
   = defineProps<{ mode: OperationInputMode; maxColumnOrRow: number }>();
 
-const text = mode == 'column' ? '行' : '列';
+const text = mode == 'row' ? '行' : '列';
 
 const operations = ref<{ label: string; id: OperationType }[]>([
   {

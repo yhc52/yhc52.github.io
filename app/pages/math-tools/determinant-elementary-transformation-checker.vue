@@ -70,13 +70,13 @@ onMounted(() => {
       <div class="flex flex-col gap-y-[8px]">
         <!-- @vue-generic {Determinant} -->
         <AddOperationControl
-          mode="column"
+          mode="row"
           :max-column-or-row="determinant.order"
           @click="(op) => operations.pushOperation(op)"
         />
         <!-- @vue-generic {Determinant} -->
         <AddOperationControl
-          mode="row"
+          mode="column"
           :max-column-or-row="determinant.order"
           @click="(op) => operations.pushOperation(op)"
         />
