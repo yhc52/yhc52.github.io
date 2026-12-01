@@ -2,8 +2,6 @@
 import { Fraction } from '~/Fraction';
 import { Matrix } from '~/Matrix';
 import {
-  ColumnAddKColumnOperation,
-  MulColumnOperation,
   RowAddKRowOperation,
   SwapRowOperation
 } from '~/Operations';
@@ -13,15 +11,14 @@ import AddOperationControl from '~/components/AddOperationControl.vue';
 
 const matrix = ref(Matrix.fromArray2D([
   [new Fraction(1), new Fraction(2), new Fraction(3)],
-  [new Fraction(4), new Fraction(5), new Fraction(6)],
-  [new Fraction(7), new Fraction(8), new Fraction(9)]
+  [new Fraction(2), new Fraction(4), new Fraction(5)],
+  [new Fraction(3), new Fraction(5), new Fraction(6)]
 ]));
 const operations = ref(new OperationStack(
   matrix.value as Matrix, [
-    new SwapRowOperation(1, 2),
-    new MulColumnOperation(1, new Fraction(1, 2)),
-    new ColumnAddKColumnOperation(1, 2, new Fraction(3)),
-    new RowAddKRowOperation(2, 3, new Fraction(-5))
+    new RowAddKRowOperation(2, 1, new Fraction(-2)),
+    new RowAddKRowOperation(3, 1, new Fraction(-3)),
+    new SwapRowOperation(2, 3)
   ]));
 
 const isLoaded = ref(false);

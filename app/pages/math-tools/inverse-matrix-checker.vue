@@ -2,9 +2,9 @@
 import { Fraction } from '~/Fraction';
 import { SquareMatrixWithIdentity } from '~/SquareMatrixWithIdentity';
 import {
-  ColumnAddKColumnOperation,
-  MulColumnOperation,
-  SwapColumnOperation
+  MulRowOperation,
+  RowAddKRowOperation,
+  SwapRowOperation
 } from '~/Operations';
 import { OperationStack } from '~/OperationStack';
 import { SquareMatrix } from '~/SquareMatrix';
@@ -14,15 +14,20 @@ import AddOperationControl from '~/components/AddOperationControl.vue';
 const matrix = ref(SquareMatrixWithIdentity.createWithIdentity(
   SquareMatrix.fromArray2D([
     [new Fraction(1), new Fraction(2), new Fraction(3)],
-    [new Fraction(4), new Fraction(5), new Fraction(6)],
-    [new Fraction(7), new Fraction(8), new Fraction(9)]
+    [new Fraction(2), new Fraction(4), new Fraction(5)],
+    [new Fraction(3), new Fraction(5), new Fraction(6)]
   ])
 ));
 const operations = ref(new OperationStack(
   matrix.value as SquareMatrixWithIdentity, [
-    new SwapColumnOperation(1, 2),
-    new MulColumnOperation(1, new Fraction(1, 2)),
-    new ColumnAddKColumnOperation(1, 2, new Fraction(3))
+    new RowAddKRowOperation(2, 1, new Fraction(-2)),
+    new RowAddKRowOperation(3, 1, new Fraction(-3)),
+    new SwapRowOperation(2, 3),
+    new MulRowOperation(2, new Fraction(-1)),
+    new RowAddKRowOperation(2, 3, new Fraction(3)),
+    new RowAddKRowOperation(1, 3, new Fraction(3)),
+    new MulRowOperation(3, new Fraction(-1)),
+    new RowAddKRowOperation(1, 2, new Fraction(-2))
   ]));
 
 const isLoaded = ref(false);
