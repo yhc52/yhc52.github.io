@@ -91,6 +91,12 @@ export class MulRowOperation<T extends IElementaryTransformable<T>> implements I
 }
 
 function toSignedStr(fraction: Fraction) {
+  if (fraction.denominator == 1)
+    if (fraction.numerator == 1)
+      return '+';
+    else if (fraction.numerator == -1)
+      return '-';
+
   if (fraction.numerator < 0)
     return fraction.toLatex();
   return '+' + fraction.toLatex();
