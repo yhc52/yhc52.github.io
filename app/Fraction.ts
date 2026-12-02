@@ -78,9 +78,15 @@ export class Fraction {
   }
 
   public inv() {
-    const t = this._numerator;
-    this._numerator = this._denominator;
-    this._denominator = t;
+    if (this._numerator < 0) {
+      const t = this._numerator;
+      this._numerator = -this._denominator;
+      this._denominator = -t;
+    } else {
+      const t = this._numerator;
+      this._numerator = this._denominator;
+      this._denominator = t;
+    }
   }
 
   private reduce() {
