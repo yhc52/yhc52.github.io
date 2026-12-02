@@ -54,8 +54,8 @@ onMounted(() => {
           <UInputNumber
             class="w-30"
             :min="1"
-            :model-value="matrix.columnCount"
-            @update:model-value="(val) => matrix.changeColumnCount(val)"
+            :model-value="matrix.rowCount"
+            @update:model-value="(val) => matrix.changeRowCount(val)"
           />
         </UFieldGroup>
         <UFieldGroup class="self-center">
@@ -68,8 +68,8 @@ onMounted(() => {
           <UInputNumber
             class="w-30"
             :min="1"
-            :model-value="matrix.rowCount"
-            @update:model-value="(val) => matrix.changeRowCount(val)"
+            :model-value="matrix.columnCount"
+            @update:model-value="(val) => matrix.changeColumnCount(val)"
           />
         </UFieldGroup>
       </div>
