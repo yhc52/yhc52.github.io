@@ -1,7 +1,7 @@
 <script setup lang="ts" generic="T extends IElementaryTransformable<T>">
 import type { IOperation } from '~/Operations.ts';
 import { OperationType, type OperationInputMode } from './InputPrarmTypes.ts';
-import OperationPrarmInput from './OperationPrarmInput.vue';
+import OperationParamInput from './OperationParamInput.vue';
 import type { IElementaryTransformable } from '~/IElementaryTransformable.ts';
 
 const click = defineEmits<{ (e: 'click', type: IOperation<T>): void }>();
@@ -28,7 +28,7 @@ const operations = ref<{ label: string; id: OperationType }[]>([
 const operationValue = ref<OperationType>();
 
 const overlay = useOverlay();
-const modal = overlay.create(OperationPrarmInput<T>);
+const modal = overlay.create(OperationParamInput<T>);
 
 async function open() {
   const instance
