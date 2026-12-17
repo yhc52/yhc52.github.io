@@ -141,18 +141,18 @@ export class SquareMatrix implements IMatrix<SquareMatrix> {
     return newMat;
   }
 
-  public rowMulK(column: number, k: Fraction): SquareMatrix {
+  public rowMulK(row: number, k: Fraction): SquareMatrix {
     const newMat = this.clone();
     for (let i = 0; i < this._order; i++) {
-      newMat._data[(column - 1) * this._order + i]!.mul(k);
+      newMat._data[(row - 1) * this._order + i]!.mul(k);
     }
     return newMat;
   }
 
-  public columnMulK(row: number, k: Fraction): SquareMatrix {
+  public columnMulK(column: number, k: Fraction): SquareMatrix {
     const newMat = this.clone();
     for (let i = 0; i < this._order; i++) {
-      newMat._data[i * this._order + row - 1]!.mul(k);
+      newMat._data[i * this._order + column - 1]!.mul(k);
     }
     return newMat;
   }

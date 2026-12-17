@@ -123,18 +123,18 @@ export class Matrix implements IMatrix<Matrix> {
     return newMat;
   }
 
-  public rowMulK(column: number, k: Fraction): Matrix {
+  public rowMulK(row: number, k: Fraction): Matrix {
     const newMat = this.clone();
     for (let i = 0; i < this._columnCount; i++) {
-      newMat._data[(column - 1) * this._columnCount + i]!.mul(k);
+      newMat._data[(row - 1) * this._columnCount + i]!.mul(k);
     }
     return newMat;
   }
 
-  public columnMulK(row: number, k: Fraction): Matrix {
+  public columnMulK(column: number, k: Fraction): Matrix {
     const newMat = this.clone();
     for (let i = 0; i < this._rowCount; i++) {
-      newMat._data[i * this._columnCount + row - 1]!.mul(k);
+      newMat._data[i * this._columnCount + column - 1]!.mul(k);
     }
     return newMat;
   }
