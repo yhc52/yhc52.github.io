@@ -1,5 +1,5 @@
-import type { Fraction } from './Fraction';
-import type { IElementaryTransformable } from './IElementaryTransformable';
+import type { Fraction } from './math/Fraction';
+import type { IElementaryTransformable } from './math/IElementaryTransformable';
 
 export interface IOperation<T extends IElementaryTransformable<T>> {
   transform(matrix: T): T;

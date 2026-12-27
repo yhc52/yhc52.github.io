@@ -1,4 +1,4 @@
-import type { IElementaryTransformable } from './IElementaryTransformable';
+import type { IElementaryTransformable } from './math/IElementaryTransformable';
 import type { IOperation } from './Operations';
 
 export class OperationStack<T extends IElementaryTransformable<T>> {
