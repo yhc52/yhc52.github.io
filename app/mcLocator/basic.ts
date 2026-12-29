@@ -1,3 +1,5 @@
+import { Angle } from '../math/Angle';
+
 /**
  * 角度约定(f3):
  *              -Z (180°, N)
@@ -9,9 +11,8 @@
  *
  * 特地添加了一些可以调整的参数，可能会有用吧- -
  */
-import { Angle } from '../math/Angle';
 
-/** 贴图数，gui内没做修改选项因为忘了 */
+/** 贴图数 */
 export const FRAMES = 32;
 
 /** 每个贴图管辖的角度范围 */
