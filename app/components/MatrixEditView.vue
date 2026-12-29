@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import FractionInput from '~/components/FractionInput.vue';
-import type { Matrix } from '~/Matrix';
+import type { Matrix } from '~/math/Matrix';
 
 const matrix = defineModel<Matrix>();
 </script>

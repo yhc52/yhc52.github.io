@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import FractionInput from '~/components/FractionInput.vue';
-import type { SquareMatrix } from '~/SquareMatrix';
+import type { SquareMatrix } from '~/math/SquareMatrix';
 
 const determinant = defineModel<SquareMatrix>();
 </script>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Fraction } from '~/Fraction';
+import { Fraction } from '~/math/Fraction';
 
 const fraction = defineModel<Fraction>();
 

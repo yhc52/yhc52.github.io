@@ -10,8 +10,8 @@ import {
   type IOperation
 } from '~/Operations';
 import { OperationType, type OperationInputMode } from './InputPrarmTypes';
-import { Fraction } from '~/Fraction';
-import type { IElementaryTransformable } from '~/IElementaryTransformable';
+import { Fraction } from '~/math/Fraction';
+import type { IElementaryTransformable } from '~/math/IElementaryTransformable';
 
 const { mode, type, maxColumnOrRow }
   = defineProps<{ mode: OperationInputMode; type: OperationType; maxColumnOrRow: number }>();
