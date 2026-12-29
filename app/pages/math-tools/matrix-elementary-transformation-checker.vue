@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Fraction } from '~/Fraction';
-import { Matrix } from '~/Matrix';
+import { Fraction } from '~/math/Fraction';
+import { Matrix } from '~/math/Matrix';
 import {
   RowAddKRowOperation,
   SwapRowOperation

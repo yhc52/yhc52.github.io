@@ -1,13 +1,13 @@
 <script setup lang="ts">
-import { Fraction } from '~/Fraction';
-import { SquareMatrixWithIdentity } from '~/SquareMatrixWithIdentity';
+import { Fraction } from '~/math/Fraction';
+import { SquareMatrixWithIdentity } from '~/math/SquareMatrixWithIdentity';
 import {
   MulRowOperation,
   RowAddKRowOperation,
   SwapRowOperation
 } from '~/Operations';
 import { OperationStack } from '~/OperationStack';
-import { SquareMatrix } from '~/SquareMatrix';
+import { SquareMatrix } from '~/math/SquareMatrix';
 import SquareMatrixEditView from '~/components/SquareMatrixEditView.vue';
 import AddOperationControl from '~/components/AddOperationControl.vue';
 

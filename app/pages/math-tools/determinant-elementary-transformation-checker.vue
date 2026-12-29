@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { Fraction } from '~/Fraction';
+import { Fraction } from '~/math/Fraction';
 import {
   RowAddKRowOperation,
   SwapRowOperation
 } from '~/Operations';
 import { OperationStack } from '~/OperationStack';
-import { Determinant } from '~/Determinant';
+import { Determinant } from '~/math/Determinant';
 import SquareMatrixEditView from '~/components/SquareMatrixEditView.vue';
 import AddOperationControl from '~/components/AddOperationControl.vue';
 
