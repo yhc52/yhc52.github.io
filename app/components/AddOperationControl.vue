@@ -2,7 +2,7 @@
 import type { IOperation } from '~/Operations.ts';
 import { OperationType, type OperationInputMode } from './InputPrarmTypes.ts';
 import OperationParamInput from './OperationParamInput.vue';
-import type { IElementaryTransformable } from '~/IElementaryTransformable.ts';
+import type { IElementaryTransformable } from '~/math/IElementaryTransformable.ts';
 
 const click = defineEmits<{ (e: 'click', type: IOperation<T>): void }>();
 
